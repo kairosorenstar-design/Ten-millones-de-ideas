@@ -1,0 +1,51 @@
+SUDOKU - GUÍA PARA MONTARLO EN GITHUB
+=====================================
+
+ARCHIVOS
+--------
+index.html           -> SUBIR a GitHub. Es el juego completo (anuncios, bloqueo de anuncios, ciclos).
+bloqueo.html         -> NO subir todavía. Súbelo SOLO cuando quieras bloquear la página con el aviso
+                        de "ya alguien completó los mil niveles". Bórralo para reabrir el juego.
+verificador-ids.html -> NO subir nunca. Es personal: lo abres en tu computador para comprobar el ID
+                        de un ganador y qué niveles con forma le tocaron.
+
+PASOS PARA PUBLICAR (GitHub Pages)
+----------------------------------
+1. En github.com crea un repositorio público (por ejemplo "sudoku").
+2. Entra al repositorio -> "Add file" -> "Upload files" -> sube index.html -> "Commit changes".
+3. Ve a Settings -> Pages -> en "Branch" elige "main" y la carpeta "/ (root)" -> Save.
+4. Espera 1 o 2 minutos. Tu juego quedará en:
+   https://TU_USUARIO.github.io/sudoku/
+5. En el panel de Adsterra registra y verifica ese sitio (la dirección de arriba). Sin eso,
+   puede que los anuncios no se muestren.
+6. Prueba en tu celular y en tu computador.
+
+ANUNCIOS YA CONFIGURADOS (en index.html, bloque "ADS" al inicio)
+----------------------------------------------------------------
+- Banner 320x50 -> arriba del juego (computador y celular).
+- Ventana emergente -> carga en toda la página.
+- Enlace inteligente -> botón "Apoya este juego gratis" (enlace patrocinado) al final.
+- Los demás espacios (728x90, 300x250, 160x600) están reservados pero ocultos hasta que pegues
+  su "key" y su dirección de script en el bloque ADS.
+
+RECOMENDACIÓN ANTES DE LANZAR
+-----------------------------
+Mientras pruebas, cambia en el bloque ADS:  enforce:true  ->  enforce:false
+Así el juego NO se bloquea si los anuncios fallan, y en la consola del navegador (F12) verás el
+motivo. Cuando confirmes que los anuncios se ven, vuelve a poner enforce:true.
+
+Si la pantalla de bloqueo aparece y no sabes por qué, abre "Detalle técnico": dice exactamente
+qué falló (dominio bloqueado, script que no cargó, anuncio oculto, etc.).
+
+OTROS AJUSTES (en index.html)
+-----------------------------
+- Zona horaria de los ciclos: busca  zone:-5  (hora de Colombia, UTC-5).
+- Nivel donde empieza el bloqueo: busca  lock:871  y  days:5 (días finales del ciclo).
+- Los ciclos son del 1 al 15 y del 16 al último día del mes, hasta las 23:59.
+
+NOTAS
+-----
+- Evita dar premios o ventajas por tocar el enlace patrocinado: Adsterra no permite incentivar clics.
+- Si tu público está en la Unión Europea o el Reino Unido, necesitarás un aviso de consentimiento de
+  cookies. El enlace "Política de privacidad" del pie apunta a "#": crea esa página y cambia el enlace.
+- El bloqueo de anuncios corre en el navegador: frena al usuario común, no a alguien técnico.
