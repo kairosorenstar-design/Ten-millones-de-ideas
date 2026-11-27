@@ -57,7 +57,7 @@ h1{font-size:18px;margin:4px 0;color:#2f7de1}
 .ad{margin:0 auto;max-width:100%;overflow:hidden}
 .ad.ph{display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);color:var(--mut);font-size:12px;background:rgba(128,128,128,.08);box-sizing:border-box}
 footer{text-align:center;font-size:11px;color:var(--mut);margin:14px 0 20px}footer a{color:var(--mut)}
-#gate{position:fixed;inset:0;z-index:2147483000;background:rgba(10,12,16,.96);color:#fff;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#gate{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;z-index:2147483647;background:rgba(10,12,16,.97);color:#fff;padding:16px;box-sizing:border-box;overflow:auto}#gate[open]{display:flex;align-items:center;justify-content:center}#gate::backdrop{background:rgba(10,12,16,.97)}
 #gate .gc{max-width:420px;text-align:center}#gate h2{margin:6px 0}#gate p{font-size:14px;line-height:1.5;color:#ddd}
 #gate button{display:block;width:100%;margin:8px 0;padding:12px;border:0;border-radius:10px;font-size:16px;font-weight:700;background:#2f7de1;color:#fff;cursor:pointer}#gate button:disabled{opacity:.6}
 #gate details{font-size:12px;color:#aaa;text-align:left;margin-top:10px}#gate pre{white-space:pre-wrap;word-break:break-word}
@@ -70,6 +70,7 @@ footer{text-align:center;font-size:11px;color:var(--mut);margin:14px 0 20px}foot
    enforce:false -> solo registra avisos en la consola (útil para pruebas). */
 const ADS={
  enforce:true,
+ lockOnServerError:false,   // true: también bloquea si el servidor de anuncios responde con error (cuenta sin aprobar, etc.)
  loadTimeout:12000,
  every:5000,
  placeholders:false,   // true: muestra recuadros "Espacio publicitario" en los espacios sin código
@@ -116,10 +117,10 @@ const ADS={
 </div>
 <aside class="rail"><div class="adw" data-mq="r"><small>Publicidad</small><div class="ad" data-slot="rail-r" data-size="160x600" data-mq="r" style="width:160px;height:600px"></div></div></aside>
 </div>
-<div id="gate" style="display:none"><div class="gc"><div style="font-size:42px">🚫</div><h2>Anuncios no disponibles</h2>
+<dialog id="gate"><div class="gc"><div style="font-size:42px">🚫</div><h2>Anuncios no disponibles</h2>
 <p>Este juego es gratis gracias a la publicidad. Detectamos que los anuncios no se están mostrando. Desactiva tu bloqueador de anuncios (o añade este sitio a la lista de permitidos), revisa que ningún filtro de DNS, VPN o modo de ahorro de datos los bloquee, y vuelve a intentarlo.</p>
 <button id="gretry">Ya los desactivé, reintentar</button><button id="greload">Recargar la página</button>
-<details><summary>Detalle técnico</summary><pre id="gwhy"></pre></details></div></div>
+<details><summary>Detalle técnico</summary><pre id="gwhy"></pre></details></div></dialog>
 <script>
 const DIF=[["Principiante",300,25,30],["Muy fácil",220,31,35],["Fácil",160,36,40],["Medio fácil",110,41,45],["Intermedio",80,46,50],["Medio difícil",50,51,55],["Difícil",30,56,59],["Muy difícil",20,60,63],["Experto",20,64,66],["Extremo",10,67,70]];
 const DIFC=["#d5efd7","#d3f0e8","#d4e9f8","#dbe0f8","#e7dbf6","#f6dbed","#fadcd3","#fbe6cb","#f7efc4","#f1d0d0"];
@@ -293,16 +294,18 @@ if(!window.__LOCKED)init();
 (()=>{if(window.__LOCKED)return;
 const MQ={d:"(min-width:768px)",m:"(max-width:767.98px)",r:"(min-width:1150px)",a:"all"};
 const els=[...document.querySelectorAll(".ad")],S={},P={},R=[],gate=document.getElementById("gate"),why=document.getElementById("gwhy");
-let locked=false,busy=false,lockAt=0;const POP={st:"none",t:0,el:null};
+let locked=false,busy=false,lockAt=0,lastW="";const POP={st:"none",t:0,el:null};
 const norm=u=>u.startsWith("//")?"https:"+u:u,cfg=el=>ADS.slots[el.dataset.slot]||{},conf=el=>!!(cfg(el).key&&cfg(el).src),want=el=>matchMedia(MQ[el.dataset.mq||"a"]).matches;
-const dims=el=>el.dataset.size.split("x").map(Number),vis=n=>{const c=getComputedStyle(n);return c.display!=="none"&&c.visibility!=="hidden"&&+c.opacity>.1};
+const busyS=s=>s==="loading"||s==="failed",dims=el=>el.dataset.size.split("x").map(Number),vis=n=>{const c=getComputedStyle(n);return c.display!=="none"&&c.visibility!=="hidden"&&+c.opacity>.1};
 function load(el){const id=el.dataset.slot,c=cfg(el);if(S[id]&&S[id].f)S[id].f.remove();
  if(!conf(el)){S[id]={st:"none"};if(ADS.placeholders){el.className="ad ph";el.textContent="Espacio publicitario "+el.dataset.size}else el.parentElement.style.display="none";return}
  const[w,h]=dims(el),f=document.createElement("iframe");f.width=w;f.height=h;f.scrolling="no";f.title="Publicidad";f.style.cssText="border:0;display:block;margin:0 auto;max-width:100%";
  f.srcdoc=`<!DOCTYPE html><html><body style="margin:0"><script>atOptions={'key':'${c.key}','format':'iframe','height':${h},'width':${w},'params':{}};<\/script><script data-cfasync="false" src="${norm(c.src)}" onload="parent.postMessage({ad:'${id}',ok:1},'*')" onerror="parent.postMessage({ad:'${id}',ok:0},'*')"><\/script></body></html>`;
  el.className="ad";el.textContent="";el.appendChild(f);S[id]={st:"loading",t:Date.now(),f}}
-addEventListener("message",e=>{const d=e.data,s=d&&S[d.ad];if(s&&s.f&&e.source===s.f.contentWindow){s.st=d.ok?"loaded":"failed";check()}});
-function loadPop(){if(!ADS.popunder)return;if(POP.el)POP.el.remove();const s=document.createElement("script");s.src=ADS.popunder;s.async=true;s.setAttribute("data-cfasync","false");POP.st="loading";POP.t=Date.now();POP.el=s;s.onload=()=>{POP.st="loaded";check()};s.onerror=()=>{POP.st="failed";check()};document.head.appendChild(s)}
+async function reach(u){try{await fetch(u,{mode:"no-cors",cache:"no-store"});return true}catch(e){return false}}
+function settle(o,u){reach(u).then(ok=>{o.st=ok?"svrerr":"blocked";check()})}
+addEventListener("message",e=>{const d=e.data,s=d&&S[d.ad];if(s&&s.f&&e.source===s.f.contentWindow){if(d.ok){s.st="loaded";check()}else{s.st="failed";settle(s,norm(cfg(els.find(x=>x.dataset.slot===d.ad)).src))}}});
+function loadPop(){if(!ADS.popunder)return;if(POP.el)POP.el.remove();const s=document.createElement("script");s.src=ADS.popunder;s.async=true;s.setAttribute("data-cfasync","false");POP.st="loading";POP.t=Date.now();POP.el=s;s.onload=()=>{POP.st="loaded";check()};s.onerror=()=>{POP.st="failed";settle(POP,norm(ADS.popunder))};document.head.appendChild(s)}
 async function probe(){const us=[...new Set(els.filter(conf).map(e=>norm(cfg(e).src)).concat(ADS.popunder?[norm(ADS.popunder)]:[]))];
  await Promise.all(us.map(async u=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),8000);
   try{await fetch(u,{mode:"no-cors",cache:"no-store",signal:ac.signal});P[u]="ok"}catch(e){P[u]=e.name==="AbortError"?"slow":"blocked"}clearTimeout(t)}))}
@@ -310,29 +313,32 @@ function bait(){const b=document.createElement("div");b.className="adsbox ad-ban
  const bad=!b.offsetHeight||!vis(b);b.remove();return bad}
 function slotErr(el){const s=S[el.dataset.slot];if(!conf(el)||!s)return null;
  if(!vis(el)||!vis(el.parentElement))return"oculto por el navegador o una extensión";
- if(s.st==="failed")return"el script de anuncios fue bloqueado";
+ if(s.st==="blocked")return"el script de anuncios fue bloqueado";
+ if(s.st==="svrerr")return ADS.lockOnServerError?"el servidor de anuncios respondió con error":null;
+ if(s.st==="failed")return null;
  if(s.st==="loading")return Date.now()-s.t>ADS.loadTimeout?"no cargó a tiempo":null;
  const f=s.f;if(!f||!f.isConnected)return"el anuncio fue eliminado";
  const[w,h]=dims(el),r=f.getBoundingClientRect();
  if(!vis(f)||r.width<Math.min(w,el.clientWidth)*.9||r.height<h*.9)return"el anuncio no tiene el tamaño esperado";
- const x=r.left+r.width/2,y=r.top+r.height/2;
- if(x>=0&&y>=0&&x<innerWidth&&y<innerHeight){const t=document.elementFromPoint(x,y);if(t&&t!==f&&!el.contains(t)&&!t.closest("#pz,#ld,#sp,#ps,#gl,#cp,#tu,#gate,.cf"))return"el anuncio está tapado por otro elemento"}
  return null}
-function check(){if(busy)return;gate.style.pointerEvents="none";const rs=[];
- if(ADS.popunder&&POP.st==="failed")rs.push("script de ventana emergente bloqueado");if(ADS.popunder&&POP.st==="loading"&&Date.now()-POP.t>ADS.loadTimeout)rs.push("la ventana emergente no cargó a tiempo");
+function check(){if(busy)return;const rs=[];
+ if(ADS.popunder&&POP.st==="blocked")rs.push("script de ventana emergente bloqueado");if(ADS.popunder&&POP.st==="svrerr"&&ADS.lockOnServerError)rs.push("el servidor de la ventana emergente respondió con error");if(ADS.popunder&&POP.st==="loading"&&Date.now()-POP.t>ADS.loadTimeout)rs.push("la ventana emergente no cargó a tiempo");
  if(ADS.popunder||els.some(conf)){if(bait())rs.push("señuelo de anuncios oculto (bloqueador activo)");for(const u in P)if(P[u]==="blocked")rs.push("dominio de anuncios bloqueado: "+new URL(u).host)}
  for(const el of els)if(want(el)){const m=slotErr(el);if(m)rs.push(el.dataset.slot+": "+m)}
- gate.style.pointerEvents="";R.length=0;R.push(...new Set(rs));
- if(!ADS.enforce){if(rs.length)console.warn("[anuncios]",rs);return}
+ R.length=0;R.push(...new Set(rs));
+ const w=rs.join("|")+diag();if((rs.length||/svrerr/.test(w))&&w!==lastW){lastW=w;console.warn("[anuncios]",rs,diag())}
+ if(!ADS.enforce)return;
  rs.length?lock():unlock()}
-function paint(){if(!gate.isConnected)document.body.appendChild(gate);gate.style.setProperty("display","flex","important");why.textContent=R.join("\n")}
+function diag(){return"estado: "+Object.entries(S).filter(([k,v])=>v.st!=="none").map(([k,v])=>k+"="+v.st).concat(ADS.popunder?["emergente="+POP.st]:[]).join(", ")+"\nred: "+Object.entries(P).map(([u,v])=>new URL(u).host+"="+v).join(", ")}
+function paint(){if(!gate.isConnected)document.body.appendChild(gate);if(!gate.open){try{gate.showModal()}catch(e){gate.setAttribute("open","")}}why.textContent=R.join("\n")+"\n---\n"+diag()}
 function lock(){if(!locked){locked=true;window.adLocked=true;lockAt=Date.now()}paint()}
-function unlock(){if(!locked)return;locked=false;window.adLocked=false;t0+=Date.now()-lockAt;lastAct=Date.now();gate.style.setProperty("display","none","important")}
+function unlock(){if(!locked)return;locked=false;window.adLocked=false;t0+=Date.now()-lockAt;lastAct=Date.now();try{gate.close()}catch(e){}gate.removeAttribute("open")}
 ["click","pointerdown","pointerup","mousedown","touchstart","keydown"].forEach(t=>document.addEventListener(t,e=>{if(locked&&!gate.contains(e.target)){e.stopImmediatePropagation();e.preventDefault()}},true));
-new MutationObserver(()=>{if(locked&&(!gate.isConnected||getComputedStyle(gate).display==="none"))paint()}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["style","class"]});
+gate.addEventListener("cancel",e=>e.preventDefault());gate.addEventListener("close",()=>{if(locked)paint()});
+new MutationObserver(()=>{if(locked&&(!gate.isConnected||!gate.open||getComputedStyle(gate).display==="none"))paint()}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["style","class"]});
 els.forEach(el=>new MutationObserver(()=>setTimeout(check,300)).observe(el,{childList:true,attributes:true}));
-async function retry(b){b.disabled=true;b.textContent="Verificando…";busy=true;for(const u in P)delete P[u];els.filter(want).forEach(load);if(POP.st==="failed"||POP.st==="loading")loadPop();await probe();
- const t0=Date.now();while(Date.now()-t0<ADS.loadTimeout&&(POP.st==="loading"||els.some(e=>want(e)&&S[e.dataset.slot]&&S[e.dataset.slot].st==="loading")))await new Promise(r=>setTimeout(r,300));
+async function retry(b){b.disabled=true;b.textContent="Verificando…";busy=true;for(const u in P)delete P[u];els.filter(want).forEach(load);if(POP.st!=="loaded"&&POP.st!=="none")loadPop();await probe();
+ const t0=Date.now();while(Date.now()-t0<ADS.loadTimeout&&(busyS(POP.st)||els.some(e=>want(e)&&S[e.dataset.slot]&&busyS(S[e.dataset.slot].st))))await new Promise(r=>setTimeout(r,300));
  busy=false;check();b.disabled=false;b.textContent="Ya los desactivé, reintentar"}
 document.getElementById("gretry").onclick=e=>retry(e.target);
 document.getElementById("greload").onclick=()=>location.reload();
