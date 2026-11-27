@@ -102,7 +102,7 @@ const ADS={
 <div class="r"><button id="br">⌫ Borrar</button><button id="rs">Nuevo sudoku</button><button id="sk">Ir a nivel</button></div>
 <div class="r"><button id="sn"></button><button id="cf">🎵 Sonidos</button><button id="sb">📊 Datos</button><button id="th">🌓 Tema</button></div>
 <div class="r"><button id="cc">🎨 Color de ayuda</button></div>
-<div id="ld">Generando sudoku…</div>
+<div id="ld" style="display:flex">Cargando…</div>
 <div id="cn"><div class="cd"><b>🔄 Nuevo ciclo</b><p id="cnt" style="font-size:14px;line-height:1.5"></p><div class="r"><button id="cok">Entendido</button></div></div></div>
 <div id="fw"><div class="cd"><b style="font-size:18px">🏆 ¡Completaste los mil niveles!</b><p style="font-size:14px;line-height:1.5">Copia este mensaje y envíalo a <b>kairo.soren.star@gmail.com</b>. Adjunta como prueba tus 25 imágenes de los niveles con forma.</p><textarea id="fm" readonly rows="9" style="width:100%;box-sizing:border-box;font-size:13px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)"></textarea><div class="r"><button id="fc">Copiar mensaje</button><button id="fe">Abrir correo</button></div><div class="r"><button id="fx">Cerrar</button></div></div></div>
 <div id="cp"><div class="cd"><b>Color de ayuda</b><div style="font-size:12px;color:var(--mut);margin:4px 0 10px">Resalta las casillas vacías cuando faltan 9 o menos.</div><div class="r"><button id="co"></button></div><div id="cv" style="height:28px;border-radius:8px;margin:12px 0 8px;border:1px solid var(--line)"></div><div style="font-size:13px;margin:6px 0">Elige un color</div><div id="cs" style="display:flex;flex-wrap:wrap;gap:8px"></div><div class="r" style="align-items:center"><span style="font-size:13px;flex:1">Personalizado</span><input id="ci" type="color" value="#ffe08a" style="width:56px;height:36px;border:0;background:none"></div><div class="r"><button id="ca">Automático (por dificultad)</button><button id="cx">Cerrar</button></div></div></div>
@@ -156,17 +156,17 @@ function tn(f,at,d,v,ty){const a=AC||(AC=new(window.AudioContext||window.webkitA
 function evs(k,p){const b=p.b,d=p.d;return k==="ok"?[[b*2,0,d,.12],[b*3,.07,d*.8,.05]]:k==="bad"?[[b*.6,0,d*.8,.12],[b*.5,.1,d,.1]]:k==="win"?[1.333,1.667,2,2.667].map((m,i)=>[b*m,i*.13,d*1.7,.12]):[[b*1.5,0,.3,.1],[b*2.25,.1,.35,.08]]}
 function snd(k,i,force){if(!sOn&&!force)return;try{const p=PK[i===undefined?sp:i];evs(k,p).forEach(e=>tn(e[0],e[1],e[2],e[3],p.t))}catch(e){}}
 function vib(ms){if(sOn&&navigator.vibrate)navigator.vibrate(ms)}
-function start(){show("ld");setTimeout(()=>{try{start2()}finally{show("ld",false)}},60)}
-function showReview(v){const[t,g,s]=REV[v];level=v;sol=s.split("").map(Number);cur=sol.slice();giv=g.split("").map(c=>c==="1");nts=sol.map(()=>new Set());sel=-1;err=0;hints=0;usedHint=false;hist=[];done=true;lost=false;won=true;revMode=true;tFin=t;paused=false;show("pz",false);clearInterval(tt);render()}
+function start(){$("ld").textContent="Generando sudoku…";show("ld");setTimeout(()=>{try{start2()}finally{show("ld",false)}},60)}
+function emptiesFor(v,r){const di=info(v),[,,lo,hi]=DIF[di];return v<=100?25+Math.floor(r()*6):v<=870?30+Math.floor((v-101)*20/769)+Math.floor(r()*2):lo+Math.floor((v-base(di)-1)*(hi-lo+1)/DIF[di][1])}
+function legacyRev(v){const r=rng(v*104729+17),g=Array(81).fill(1);shuf([...Array(81).keys()],r).slice(0,Math.min(emptiesFor(v,r),70)).forEach(i=>g[i]=0);return[0,g.join(""),solved(Math.floor(r()*10000)).join("")]}
+function saveGame(){try{if(done){if(!revMode&&!WON.has(level))localStorage.removeItem("sdkg");return}if(WON.has(level))return;const el=(paused?pStart:Date.now())-t0;localStorage.setItem("sdkg",JSON.stringify({l:level,sol,cur,giv,nts:nts.map(s=>[...s]),err,hints,uh:usedHint,el}))}catch(e){}}
+function showReview(v){const[t,g,s]=REV[v]||legacyRev(v);level=v;sol=s.split("").map(Number);cur=sol.slice();giv=g.split("").map(c=>c==="1");nts=sol.map(()=>new Set());sel=-1;err=0;hints=0;usedHint=false;hist=[];done=true;lost=false;won=true;revMode=true;tFin=t;paused=false;show("pz",false);clearInterval(tt);render()}
 function nextLevel(){const n=Math.min(1000,level+1);if((!WON.has(n)&&n!==frontier())||lockedLvl(n))return goLevel(n);put("sdk",n);location.reload()}
 function frontier(){let f=1;while(WON.has(f))f++;return f}
-function goLevel(v){if(!WON.has(v)&&v!==frontier()){say("Solo puedes ir a niveles que ya resolviste o al siguiente por resolver (nivel "+frontier()+")");return}if(lockedLvl(v)){say("Los niveles "+CY.lock+" a 1000 se liberan el "+fmtDate(CUNL));return}level=v;put("sdk",v);if(WON.has(v)&&REV[v])showReview(v);else if(!(v===frontier()&&load()))start()}
-function start2(){const di=info(level),[,,lo,hi]=DIF[di];
+function goLevel(v){if(!WON.has(v)&&v!==frontier()){say("Solo puedes ir a niveles que ya resolviste o al siguiente por resolver (nivel "+frontier()+")");return}if(lockedLvl(v)){say("Los niveles "+CY.lock+" a 1000 se liberan el "+fmtDate(CUNL));return}put("sdk",v);location.reload()}
+function start2(){const di=info(level);
 sol=solved(Math.floor(Math.random()*10000));
-let k;
-if(level<=100)k=25+Math.floor(Math.random()*6);
-else if(level<=870)k=30+Math.floor((level-101)*20/769)+Math.floor(Math.random()*2);
-else k=lo+Math.floor((level-base(di)-1)*(hi-lo+1)/DIF[di][1])
+const k=emptiesFor(level,Math.random);
 cur=sol.slice();giv=sol.map(()=>true);nts=sol.map(()=>new Set());
 let rem=0;const dl=performance.now()+1500,ord=shuf([...Array(81).keys()],Math.random);
 for(const i of ord){if(rem>=k)break;
@@ -198,13 +198,13 @@ $("pbi").style.width=((level-base(di))/DIF[di][1]*100)+"%";$("pbi").style.backgr
 const p=$("p");p.innerHTML="";
 for(let n=1;n<=9;n++){const r=remaining(n),x=document.createElement("button");x.className="n"+(r===0?" z":"")+((sel>=0&&cur[sel]===n)||(nfOn&&nf===n)?" act":"");x.title="Faltan "+r;x.innerHTML=`${n}<i class="bd">${r===0?"✓":r}</i>`;x.onclick=()=>press(n);p.appendChild(x)}
 const win=cur.every((v,i)=>v===sol[i]);done=win||lost;
-try{const el=(paused?pStart:Date.now())-t0;if(done){if(!revMode)localStorage.removeItem("sdkg")}else localStorage.setItem("sdkg",JSON.stringify({l:level,sol,cur,giv,nts:nts.map(s=>[...s]),err,hints,uh:usedHint,el}))}catch(e){}
+saveGame();
 let m="";
 if(win){const s=won?tFin:Math.floor((Date.now()-t0)/1000);tFin=s;m="¡Nivel completado! 🎉 "+fmt(s);
-if(level<1000&&lockedLvl(level+1))m+=" · Los niveles "+CY.lock+" a 1000 se liberan el "+fmtDate(CUNL);if(di<9&&base(di+1)===level)m+=" · ¡Subes a "+DIF[di+1][0]+"! 🏅";if(!won){won=true;put("sdk",nextAllowed());snd("win");confetti();{ST.w=(ST.w||0)+1;ST.e=(ST.e||0)+err;ST.t=(ST.t||0)+s;ST.h=(ST.h||0)+maxH(di)-hints;ST.d=ST.d||Array(10).fill(0);ST.d[di]++;ST.dt=ST.dt||Array(10).fill(0);ST.dn=ST.dn||Array(10).fill(0);ST.dt[di]+=s;ST.dn[di]++;put("sdkst",JSON.stringify(ST))}if(!WON.has(level)){REV[level]=[s,giv.map(x=>x?1:0).join(""),sol.join("")];put("sdkr",JSON.stringify(REV));WON.add(level);put("sdkw",JSON.stringify([...WON]));if(WON.size===1000)setTimeout(showFinal,1500)}vib([80,60,80]);if(!usedHint&&(!best[di]||s<best[di])){best[di]=s;m+=" · ¡Nuevo récord!";put("sdkb",JSON.stringify(best));}}
+if(level<1000&&lockedLvl(level+1))m+=" · Los niveles "+CY.lock+" a 1000 se liberan el "+fmtDate(CUNL);if(di<9&&base(di+1)===level)m+=" · ¡Subes a "+DIF[di+1][0]+"! 🏅";if(!won){won=true;put("sdk",nextAllowed());snd("win");confetti();{ST.w=(ST.w||0)+1;ST.e=(ST.e||0)+err;ST.t=(ST.t||0)+s;ST.h=(ST.h||0)+maxH(di)-hints;ST.d=ST.d||Array(10).fill(0);ST.d[di]++;ST.dt=ST.dt||Array(10).fill(0);ST.dn=ST.dn||Array(10).fill(0);ST.dt[di]+=s;ST.dn[di]++;put("sdkst",JSON.stringify(ST))}if(!REV[level]){REV[level]=[s,giv.map(x=>x?1:0).join(""),sol.join("")];put("sdkr",JSON.stringify(REV))}if(!WON.has(level)){WON.add(level);put("sdkw",JSON.stringify([...WON]));if(WON.size===1000)setTimeout(showFinal,1500)}vib([80,60,80]);if(!usedHint&&(!best[di]||s<best[di])){best[di]=s;m+=" · ¡Nuevo récord!";put("sdkb",JSON.stringify(best));}}
 $("tm").textContent=fmt(s)}
 else if(lost)m="Llegaste al límite de errores. Pulsa «Nuevo sudoku».";
-$("msg").textContent=revMode?"Nivel ya resuelto ✔ · tu tiempo "+fmt(tFin):m;
+$("msg").textContent=revMode?"Nivel ya resuelto ✔"+(tFin?" · tu tiempo "+fmt(tFin):""):m;
 $("nm").className=nfOn?"on":"";{const nb=$("nx");nb.style.display=win&&level<1000&&!lockedLvl(level+1)?"block":"none";nb.style.background=NBC[di];nb.style.color=di<5?"#2a1400":"#fff"}
 $("nt").textContent="✏️ Notas: "+(noteMode?"sí":"no");$("nt").className=noteMode?"on":"";
 $("ht").textContent=`💡 Pista (${hints})`;
@@ -268,7 +268,7 @@ async function init(){await syncTime();applyCycle();let sc=null,nw=false;try{sc=
 if(sc&&sc!==CYC){["sdk","sdkw","sdkst","sdkg","sdkr"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});level=1;WON=new Set();REV={};ST={};nw=true}
 put("sdkcy",CYC);if(level>frontier())level=frontier();if(lockedLvl(level))level=CY.lock-1;buildMarks();
 setInterval(cycleWatch,15000);setInterval(async()=>{await syncTime();cycleWatch()},CY.sync);
-load()||(WON.has(level)&&REV[level]?showReview(level):start());
+if(WON.has(level)){showReview(level);show("ld",false)}else if(load())show("ld",false);else start();
 if(nw){$("cnt").textContent="Comenzó un nuevo ciclo y tu progreso volvió al nivel 1. Los niveles "+CY.lock+" a 1000 se liberan el "+fmtDate(CUNL)+" ("+CY.zn+").";show("cn")}}
 function finalMsg(){const a=DIF.map((d,i)=>{const n=(ST.dn||[])[i]||0,t=(ST.dt||[])[i]||0;return d[0]+": "+(n?fmt(Math.round(t/n)):"—")}).join("\n");
 return `Hola, soy ${UID}, y soy el primero en completar los mil niveles de sudoku y adjunto como prueba las 25 imágenes, siendo mi promedio por nivel de dificultad:\n${a}\nsolicito la prueba para demostrar que soy el ganador.`}
@@ -287,6 +287,7 @@ $("ht").onclick=()=>{if(done)return;if(hints<=0){say("Ya no tienes más pistas e
 try{if(!localStorage.getItem("sdkt"))show("tu")}catch(e){}
 ["sp","ps","gl","cp"].forEach(id=>$(id).onclick=e=>{if(e.target.id===id)show(id,false)});
 $("cok").onclick=()=>show("cn",false);
+addEventListener("pagehide",saveGame);document.addEventListener("visibilitychange",()=>{if(document.hidden)saveGame()});
 if(!window.__LOCKED)init();
 </script>
 <script>
