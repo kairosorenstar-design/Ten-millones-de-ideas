@@ -39,7 +39,8 @@ h1{font-size:18px;margin:4px 0;color:#2f7de1}
 #st{text-align:center;font-size:13px;color:var(--mut)}
 #pb{height:6px;border-radius:3px;background:var(--line);margin:4px 0;overflow:hidden}#pb i{display:block;height:100%;width:0;transition:width .4s}.cf{position:fixed;top:-14px;width:8px;height:12px;z-index:40;animation:fall 2s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
 #ld{position:fixed;inset:0;background:rgba(0,0,0,.45);color:#fff;display:none;align-items:center;justify-content:center;font-size:20px;font-weight:700;z-index:25}
-#nx{display:none;width:100%;padding:14px;border:0;border-radius:12px;font-size:17px;font-weight:700;margin:8px 0 2px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#bw{position:relative}
+#nx{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;white-space:nowrap;padding:14px 26px;border:0;border-radius:14px;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 #sp,#tu,#gl,#ps,#cp,#fw,#cn{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
 #sp .cd,#tu .cd,#gl .cd,#ps .cd,#cp .cd,#fw .cd,#cn .cd{background:var(--card);color:var(--fg);border-radius:14px;padding:14px;width:100%;max-width:400px;max-height:90%;overflow:auto}
 .sr{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -51,7 +52,7 @@ h1{font-size:18px;margin:4px 0;color:#2f7de1}
 .rail{display:none;width:160px;position:sticky;top:12px;padding-top:12px}
 @media(min-width:1150px){.rail{display:block}}
 .adw{text-align:center;margin:10px auto;max-width:100%}
-.adw small{display:block;font-size:10px;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;margin-bottom:2px}
+.adw.stk{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--bg);margin:0 auto;padding:6px 0}
 .adw[data-mq="d"]{display:none}.adw[data-mq="m"]{display:block}
 @media(min-width:768px){.adw[data-mq="d"]{display:block}.adw[data-mq="m"]{display:none}}
 .ad{margin:0 auto;max-width:100%;overflow:hidden}
@@ -86,17 +87,16 @@ const ADS={
 };
 </script>
 <div id="page">
-<aside class="rail"><div class="adw" data-mq="r"><small>Publicidad</small><div class="ad" data-slot="rail-l" data-size="160x600" data-mq="r" style="width:160px;height:600px"></div></div></aside>
+<aside class="rail"><div class="adw" data-mq="r"><div class="ad" data-slot="rail-l" data-size="160x600" data-mq="r" style="width:160px;height:600px"></div></div></aside>
 <div class="col">
-<div class="adw" data-mq="a"><small>Publicidad</small><div class="ad" data-slot="top" data-size="320x50" data-mq="a" style="width:320px;height:50px"></div></div>
+<div class="adw stk" data-mq="a"><div class="ad" data-slot="top" data-size="320x50" data-mq="a" style="width:320px;height:50px"></div></div>
 <div class="w">
 <div id="pz"><span>⏸ Juego en pausa</span><small>Toca cualquier parte de la pantalla para continuar</small></div>
 <h1 id="ti">Sudoku</h1>
 <div class="top"><span id="lv"></span><span id="tm">0:00</span><span id="er"></span></div>
 <div id="st"></div><div id="pb"><i id="pbi"></i></div><div id="cyl" style="text-align:center;font-size:12px;color:var(--mut)"></div>
 <div id="msg"></div>
-<button id="nx">Siguiente nivel ▶</button>
-<div id="b"></div>
+<div id="bw"><button id="nx">Siguiente nivel ▶</button><div id="b"></div></div>
 <div id="p"></div>
 <div class="r"><button id="nt"></button><button id="ht"></button><button id="nm">🔢 N.º primero</button><button id="un">↶ Deshacer</button></div>
 <div class="r"><button id="br">⌫ Borrar</button><button id="rs">Nuevo sudoku</button><button id="sk">Ir a nivel</button></div>
@@ -104,18 +104,18 @@ const ADS={
 <div class="r"><button id="cc">🎨 Color de ayuda</button></div>
 <div id="ld" style="display:flex">Cargando…</div>
 <div id="cn"><div class="cd"><b>🔄 Nuevo ciclo</b><p id="cnt" style="font-size:14px;line-height:1.5"></p><div class="r"><button id="cok">Entendido</button></div></div></div>
-<div id="fw"><div class="cd"><b style="font-size:18px">🏆 ¡Completaste los mil niveles!</b><p style="font-size:14px;line-height:1.5">Copia este mensaje y envíalo a <b>kairo.soren.star@gmail.com</b>. Adjunta como prueba tus 25 imágenes de los niveles con forma.</p><textarea id="fm" readonly rows="9" style="width:100%;box-sizing:border-box;font-size:13px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)"></textarea><div class="r"><button id="fc">Copiar mensaje</button><button id="fe">Abrir correo</button></div><div class="r"><button id="fx">Cerrar</button></div></div></div>
+<div id="fw"><div class="cd"><b style="font-size:18px">🏆 ¡Completaste los mil niveles!</b><p style="font-size:14px;line-height:1.5">Copia este mensaje y envíalo a <b>kairo.soren.star@gmail.com</b>. Adjunta como prueba tus 25 imágenes de los niveles con forma y el registro de niveles (botón de abajo).</p><textarea id="fm" readonly rows="9" style="width:100%;box-sizing:border-box;font-size:13px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)"></textarea><div class="r"><button id="fc">Copiar mensaje</button><button id="fe">Abrir correo</button></div><div class="r"><button id="fd">⬇ Descargar registro (PDF)</button></div><div class="r"><button id="fx">Cerrar</button></div></div></div>
 <div id="cp"><div class="cd"><b>Color de ayuda</b><div style="font-size:12px;color:var(--mut);margin:4px 0 10px">Resalta las casillas vacías cuando faltan 9 o menos.</div><div class="r"><button id="co"></button></div><div id="cv" style="height:28px;border-radius:8px;margin:12px 0 8px;border:1px solid var(--line)"></div><div style="font-size:13px;margin:6px 0">Elige un color</div><div id="cs" style="display:flex;flex-wrap:wrap;gap:8px"></div><div class="r" style="align-items:center"><span style="font-size:13px;flex:1">Personalizado</span><input id="ci" type="color" value="#ffe08a" style="width:56px;height:36px;border:0;background:none"></div><div class="r"><button id="ca">Automático (por dificultad)</button><button id="cx">Cerrar</button></div></div></div>
 <div id="ps"><div class="cd"><div id="psb"></div><div class="r"><button id="pcl">Cerrar</button></div></div></div>
 <div id="gl"><div class="cd"><b>Ir a nivel</b><div id="gh" style="font-size:12px;color:var(--mut);margin-top:4px"></div><input id="gi" type="number" min="1" max="1000" style="width:100%;font-size:18px;padding:8px;margin:10px 0;box-sizing:border-box"><div class="r"><button id="gc">Cancelar</button><button id="gk">Ir</button></div></div></div>
-<div id="tu"><div class="cd"><b>Cómo jugar</b><p>1. Toca una casilla vacía y luego un número del teclado.</p><p>2. Si el número es incorrecto se marca en rojo; ponlo otra vez hasta acertar.</p><p>3. <b>Notas</b> sirve para anotar candidatos, <b>Pista</b> te explica una casilla y <b>N.º primero</b> te deja elegir un número y tocar varias casillas seguidas.</p><div class="r"><button id="tc">¡Entendido!</button></div></div></div>
+<div id="tu"><div class="cd"><b>Cómo jugar</b><p>1. Toca una casilla vacía y luego un número del teclado.</p><p>2. Si el número es incorrecto se marca en rojo; ponlo otra vez hasta acertar.</p><p>3. <b>Notas</b> sirve para anotar candidatos, <b>Pista</b> te explica una casilla y <b>N.º primero</b> te deja elegir un número y tocar varias casillas seguidas.</p><p>4. En computador: <b>1–9</b> colocan el número, las <b>flechas</b> mueven la casilla, <b>Retroceso</b> borra, <b>N</b> notas, <b>H</b> pista y <b>Ctrl+Z</b> deshace.</p><div class="r"><button id="tc">¡Entendido!</button></div></div></div>
 <div id="sp"><div class="cd"><b>Elige tu sonido</b><div style="font-size:12px;color:var(--mut);margin:4px 0">Toca el nombre para elegirlo. ✔ acierto · ✖ error · 🏆 victoria</div><div id="sl"></div><div class="r"><button id="sc">Cerrar</button></div></div></div>
 </div>
-<div class="adw" data-mq="d"><small>Publicidad</small><div class="ad" data-slot="bot-d" data-size="728x90" data-mq="d" style="width:728px;height:90px"></div></div><div class="adw" data-mq="m"><small>Publicidad</small><div class="ad" data-slot="bot-m" data-size="300x250" data-mq="m" style="width:300px;height:250px"></div></div>
+<div class="adw" data-mq="d"><div class="ad" data-slot="bot-d" data-size="728x90" data-mq="d" style="width:728px;height:90px"></div></div><div class="adw" data-mq="m"><div class="ad" data-slot="bot-m" data-size="300x250" data-mq="m" style="width:300px;height:250px"></div></div>
 <div style="text-align:center;margin:10px 0"><a id="slk" href="#" target="_blank" rel="noopener sponsored" style="color:var(--ac,#2f7de1);font-size:14px;font-weight:600">❤️ Apoya este juego gratis</a> <small style="color:var(--mut)">(enlace patrocinado)</small></div>
 <footer>Este sitio muestra publicidad de terceros. <a href="#">Política de privacidad</a></footer>
 </div>
-<aside class="rail"><div class="adw" data-mq="r"><small>Publicidad</small><div class="ad" data-slot="rail-r" data-size="160x600" data-mq="r" style="width:160px;height:600px"></div></div></aside>
+<aside class="rail"><div class="adw" data-mq="r"><div class="ad" data-slot="rail-r" data-size="160x600" data-mq="r" style="width:160px;height:600px"></div></div></aside>
 </div>
 <dialog id="gate"><div class="gc"><div style="font-size:42px">🚫</div><h2>Anuncios no disponibles</h2>
 <p>Este juego es gratis gracias a la publicidad. Detectamos que los anuncios no se están mostrando. Desactiva tu bloqueador de anuncios (o añade este sitio a la lista de permitidos), revisa que ningún filtro de DNS, VPN o modo de ahorro de datos los bloquee, y vuelve a intentarlo.</p>
@@ -146,8 +146,8 @@ for(let d=1;d<=9;d++)if(bm>>d&1){const m=1<<d;g[best]=d;R[r]|=m;C[c]|=m;B[b]|=m;
 return to?2:n}
 const $=id=>document.getElementById(id);
 const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},show=(id,on=true)=>{$(id).style.display=on?"flex":"none"},base=di=>DIF.slice(0,di).reduce((a,d)=>a+d[1],0),maxH=di=>di<4?3:di<7?2:1;
-let level=1,sOn=true,best={},sp=0,ST={},WON=new Set(),REV={};
-try{level=Math.min(1000,Math.max(1,+localStorage.getItem("sdk")||1));best=JSON.parse(localStorage.getItem("sdkb")||"{}");ST=JSON.parse(localStorage.getItem("sdkst")||"{}");WON=new Set(JSON.parse(localStorage.getItem("sdkw")||"[]"));REV=JSON.parse(localStorage.getItem("sdkr")||"{}");sOn=localStorage.getItem("sdks")!=="0";sp=Math.min(PK.length-1,Math.max(0,+localStorage.getItem("sdkp")||0))}catch(e){}
+let level=1,sOn=true,best={},sp=0,ST={},WON=new Set(),REV={},LOG={};
+try{level=Math.min(1000,Math.max(1,+localStorage.getItem("sdk")||1));best=JSON.parse(localStorage.getItem("sdkb")||"{}");ST=JSON.parse(localStorage.getItem("sdkst")||"{}");WON=new Set(JSON.parse(localStorage.getItem("sdkw")||"[]"));REV=JSON.parse(localStorage.getItem("sdkr")||"{}");LOG=JSON.parse(localStorage.getItem("sdkl")||"{}");sOn=localStorage.getItem("sdks")!=="0";sp=Math.min(PK.length-1,Math.max(0,+localStorage.getItem("sdkp")||0))}catch(e){}
 let sol,cur,giv,nts,sel=-1,err=0,done=false,lost=false,won=false,noteMode=false,t0,tt,hist=[],hints=0,usedHint=false,AC,paused=false,pStart=0,lastAct=Date.now(),nfOn=false,nf=0,tFin=0,revMode=false;
 function info(l){let a=0;for(let i=0;i<10;i++){a+=DIF[i][1];if(l<=a)return i}return 9}
 const maxErr=()=>info(level)>=6?3:Infinity;
@@ -164,7 +164,7 @@ function showReview(v){const[t,g,s]=REV[v]||legacyRev(v);level=v;sol=s.split("")
 function nextLevel(){const n=Math.min(1000,level+1);if((!WON.has(n)&&n!==frontier())||lockedLvl(n))return goLevel(n);put("sdk",n);location.reload()}
 function frontier(){let f=1;while(WON.has(f))f++;return f}
 function goLevel(v){if(!WON.has(v)&&v!==frontier()){say("Solo puedes ir a niveles que ya resolviste o al siguiente por resolver (nivel "+frontier()+")");return}if(lockedLvl(v)){say("Los niveles "+CY.lock+" a 1000 se liberan el "+fmtDate(CUNL));return}put("sdk",v);location.reload()}
-function start2(){const di=info(level);
+function start2(){const di=info(level);if(!WON.has(level)&&!(LOG[level]&&LOG[level].s)){LOG[level]={s:Math.round(now())};put("sdkl",JSON.stringify(LOG))}
 sol=solved(Math.floor(Math.random()*10000));
 const k=emptiesFor(level,Math.random);
 cur=sol.slice();giv=sol.map(()=>true);nts=sol.map(()=>new Set());
@@ -201,10 +201,10 @@ const win=cur.every((v,i)=>v===sol[i]);done=win||lost;
 saveGame();
 let m="";
 if(win){const s=won?tFin:Math.floor((Date.now()-t0)/1000);tFin=s;m="¡Nivel completado! 🎉 "+fmt(s);
-if(level<1000&&lockedLvl(level+1))m+=" · Los niveles "+CY.lock+" a 1000 se liberan el "+fmtDate(CUNL);if(di<9&&base(di+1)===level)m+=" · ¡Subes a "+DIF[di+1][0]+"! 🏅";if(!won){won=true;put("sdk",nextAllowed());snd("win");confetti();{ST.w=(ST.w||0)+1;ST.e=(ST.e||0)+err;ST.t=(ST.t||0)+s;ST.h=(ST.h||0)+maxH(di)-hints;ST.d=ST.d||Array(10).fill(0);ST.d[di]++;ST.dt=ST.dt||Array(10).fill(0);ST.dn=ST.dn||Array(10).fill(0);ST.dt[di]+=s;ST.dn[di]++;put("sdkst",JSON.stringify(ST))}if(!REV[level]){REV[level]=[s,giv.map(x=>x?1:0).join(""),sol.join("")];put("sdkr",JSON.stringify(REV))}if(!WON.has(level)){WON.add(level);put("sdkw",JSON.stringify([...WON]));if(WON.size===1000)setTimeout(showFinal,1500)}vib([80,60,80]);if(!usedHint&&(!best[di]||s<best[di])){best[di]=s;m+=" · ¡Nuevo récord!";put("sdkb",JSON.stringify(best));}}
+if(level<1000&&lockedLvl(level+1))m+=" · Los niveles "+CY.lock+" a 1000 se liberan el "+fmtDate(CUNL);if(di<9&&base(di+1)===level)m+=" · ¡Subes a "+DIF[di+1][0]+"! 🏅";if(!won){won=true;put("sdk",nextAllowed());snd("win");confetti();$("bw").scrollIntoView({block:"center",behavior:"smooth"});{ST.w=(ST.w||0)+1;ST.e=(ST.e||0)+err;ST.t=(ST.t||0)+s;ST.h=(ST.h||0)+maxH(di)-hints;ST.d=ST.d||Array(10).fill(0);ST.d[di]++;ST.dt=ST.dt||Array(10).fill(0);ST.dn=ST.dn||Array(10).fill(0);ST.dt[di]+=s;ST.dn[di]++;put("sdkst",JSON.stringify(ST))}if(!REV[level]){REV[level]=[s,giv.map(x=>x?1:0).join(""),sol.join("")];put("sdkr",JSON.stringify(REV))}if(!WON.has(level)){LOG[level]=Object.assign(LOG[level]||{s:Math.round(now()-s*1e3)},{f:Math.round(now())});put("sdkl",JSON.stringify(LOG));WON.add(level);put("sdkw",JSON.stringify([...WON]));if(WON.size===1000)setTimeout(showFinal,1500)}vib([80,60,80]);if(!usedHint&&(!best[di]||s<best[di])){best[di]=s;m+=" · ¡Nuevo récord!";put("sdkb",JSON.stringify(best));}}
 $("tm").textContent=fmt(s)}
 else if(lost)m="Llegaste al límite de errores. Pulsa «Nuevo sudoku».";
-$("msg").textContent=revMode?"Nivel ya resuelto ✔"+(tFin?" · tu tiempo "+fmt(tFin):""):m;
+$("msg").textContent=revMode?"Nivel ya resuelto ✔"+(tFin?" · tu tiempo "+fmt(tFin):"")+levelDates(level):m;
 $("nm").className=nfOn?"on":"";{const nb=$("nx");nb.style.display=win&&level<1000&&!lockedLvl(level+1)?"block":"none";nb.style.background=NBC[di];nb.style.color=di<5?"#2a1400":"#fff"}
 $("nt").textContent="✏️ Notas: "+(noteMode?"sí":"no");$("nt").className=noteMode?"on":"";
 $("ht").textContent=`💡 Pista (${hints})`;
@@ -240,7 +240,7 @@ for(let i=0;i<81;i++)if(!v[i]){const m=cand(i);if(pc(m)===1)return{i,t:`En la fi
 const U=[];for(let k=0;k<9;k++){const rr=[],cc=[],bb=[];for(let i=0;i<81;i++){if((i/9|0)===k)rr.push(i);if(i%9===k)cc.push(i);if(bxo(i)===k)bb.push(i)}U.push(["la fila "+(k+1),rr],["la columna "+(k+1),cc],["el cuadro "+(k+1),bb])}
 for(const[nm,u]of U)for(let d=1;d<=9;d++){if(u.some(i=>v[i]===d))continue;const c=u.filter(i=>!v[i]&&cand(i)>>d&1);if(c.length===1)return{i:c[0],t:`En ${nm} el ${d} solo puede ir en la casilla seleccionada.`}}
 const a=[];for(let i=0;i<81;i++)if(!v[i])a.push(i);return{i:a[Math.floor(Math.random()*a.length)],place:1,t:"Caso avanzado: te revelo el número de esta casilla."}}
-function load(){try{const g=JSON.parse(localStorage.getItem("sdkg"));if(!g||g.l!==level)return false;sol=g.sol;cur=g.cur;giv=g.giv;nts=g.nts.map(a=>new Set(a));err=g.err;hints=g.hints;usedHint=g.uh;sel=-1;done=lost=won=revMode=false;hist=[];t0=Date.now()-g.el;lastAct=Date.now();clearInterval(tt);tt=setInterval(tick,500);tick();render();return true}catch(e){return false}}
+function load(){try{const g=JSON.parse(localStorage.getItem("sdkg"));if(!g||g.l!==level)return false;sol=g.sol;cur=g.cur;giv=g.giv;nts=g.nts.map(a=>new Set(a));err=g.err;hints=g.hints;usedHint=g.uh;sel=-1;done=lost=won=revMode=false;hist=[];t0=Date.now()-g.el;if(!WON.has(level)&&!(LOG[level]&&LOG[level].s)){LOG[level]={s:Math.round(now()-g.el)};put("sdkl",JSON.stringify(LOG))}lastAct=Date.now();clearInterval(tt);tt=setInterval(tick,500);tick();render();return true}catch(e){return false}}
 let HC={on:true,c:""};try{HC=Object.assign(HC,JSON.parse(localStorage.getItem("sdkc")||"{}"))}catch(e){}
 function saveHC(){put("sdkc",JSON.stringify(HC))}
 function buildCp(){$("co").textContent="Resaltado: "+(HC.on?"activado":"desactivado");$("co").className=HC.on?"on":"";$("cv").style.background=HC.on?(HC.c||DIFC[info(level)]):"transparent";$("cs").innerHTML="";
@@ -259,26 +259,65 @@ let T0=0,P0=0,trusted=false,CYC="",CEND=0,CUNL=0,unl=false,MKL=[],MK={};
 const now=()=>T0+performance.now()-P0,lockedLvl=l=>l>=CY.lock&&!unl,nextAllowed=()=>{const n=Math.min(1000,level+1);return lockedLvl(n)?level:n};
 function cyOf(ms){const d=new Date(ms+CY.zone*36e5),y=d.getUTCFullYear(),m=d.getUTCMonth(),a=d.getUTCDate()<=15,end=(a?Date.UTC(y,m,16):Date.UTC(y,m+1,1))-CY.zone*36e5;return{id:y+"-"+String(m+1).padStart(2,"0")+"-"+(a?"A":"B"),end,unl:end-CY.days*864e5}}
 function fmtDate(ms){const d=new Date(ms+CY.zone*36e5);return d.getUTCDate()+" "+MES[d.getUTCMonth()]+", "+String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0")}
+function fmtFull(ms){const d=new Date(ms+CY.zone*36e5);return d.getUTCDate()+" "+MES[d.getUTCMonth()]+" "+d.getUTCFullYear()+", "+String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0")}
+function levelDates(v){const x=LOG[v];return x&&x.s&&x.f?" · inició "+fmtFull(x.s)+" · terminó "+fmtFull(x.f):""}
+function bandInfo(i){let s=0,f=0,n=0;for(let l=base(i)+1;l<=base(i)+DIF[i][1];l++){const x=LOG[l];if(!x)continue;if(x.s&&(!s||x.s<s))s=x.s;if(x.f){n++;if(x.f>f)f=x.f}}return{s,f,n,all:n===DIF[i][1]}}
+function bandDates(i){const b=bandInfo(i);return b.s?" (inició "+fmtFull(b.s)+(b.f?(b.all?" · terminó ":" · último nivel resuelto ")+fmtFull(b.f):"")+")":""}
+function bandLine(i){const b=bandInfo(i);return b.s?fmtFull(b.s)+(b.all?" → "+fmtFull(b.f):" → en curso"):"sin iniciar"}
 function cycleLine(){return !trusted?"Sin conexión para verificar la hora: niveles "+CY.lock+"+ bloqueados":unl?"El ciclo termina el "+fmtDate(CEND-6e4)+" ("+CY.zn+")":"Niveles "+CY.lock+"+ se liberan el "+fmtDate(CUNL)+" ("+CY.zn+")"}
 async function syncTime(){try{const r=await fetch(location.href,{method:"HEAD",cache:"no-store"}),h=Date.parse(r.headers.get("date"));if(h){T0=h;P0=performance.now();trusted=true;return}}catch(e){}if(!T0){T0=Date.now();P0=performance.now();trusted=false}}
 function applyCycle(){const c=cyOf(now());CYC=c.id;CEND=c.end;CUNL=c.unl;unl=trusted&&now()>=c.unl}
 function buildMarks(){const r=rng((UID%2147483629+7+hs(CYC))%2147483629),N=25,g=40,R=1000-(N-1)*(g-1);MKL=shuf([...Array(R).keys()],r).slice(0,N).sort((a,b)=>a-b).map((x,i)=>[x+1+i*(g-1),SHAPES[Math.floor(r()*SHAPES.length)]]);MK={};MKL.forEach(([l,s])=>MK[l]=s)}
 function cycleWatch(){const c=cyOf(now());if(c.id!==CYC){location.reload();return}const u=trusted&&now()>=c.unl;if(u!==unl){unl=u;render()}}
 async function init(){await syncTime();applyCycle();let sc=null,nw=false;try{sc=localStorage.getItem("sdkcy")}catch(e){}
-if(sc&&sc!==CYC){["sdk","sdkw","sdkst","sdkg","sdkr"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});level=1;WON=new Set();REV={};ST={};nw=true}
+if(sc&&sc!==CYC){["sdk","sdkw","sdkst","sdkg","sdkr","sdkl"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});level=1;WON=new Set();REV={};LOG={};ST={};nw=true}
 put("sdkcy",CYC);if(level>frontier())level=frontier();if(lockedLvl(level))level=CY.lock-1;buildMarks();
 setInterval(cycleWatch,15000);setInterval(async()=>{await syncTime();cycleWatch()},CY.sync);
 if(WON.has(level)){showReview(level);show("ld",false)}else if(load())show("ld",false);else start();
 if(nw){$("cnt").textContent="Comenzó un nuevo ciclo y tu progreso volvió al nivel 1. Los niveles "+CY.lock+" a 1000 se liberan el "+fmtDate(CUNL)+" ("+CY.zn+").";show("cn")}}
-function finalMsg(){const a=DIF.map((d,i)=>{const n=(ST.dn||[])[i]||0,t=(ST.dt||[])[i]||0;return d[0]+": "+(n?fmt(Math.round(t/n)):"—")}).join("\n");
+function finalMsg(){const a=DIF.map((d,i)=>{const n=(ST.dn||[])[i]||0,t=(ST.dt||[])[i]||0;return d[0]+": "+(n?fmt(Math.round(t/n)):"—")+bandDates(i)}).join("\n");
 return `Hola, soy ${UID}, y soy el primero en completar los mil niveles de sudoku y adjunto como prueba las 25 imágenes, siendo mi promedio por nivel de dificultad:\n${a}\nsolicito la prueba para demostrar que soy el ganador.`}
+const durTxt=m=>m<60?m+" min":m<1440?Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")+" min":Math.floor(m/1440)+" d "+Math.floor(m%1440/60)+" h";
+const PW=1240,PH=1754;
+function newPage(){const c=document.createElement("canvas");c.width=PW;c.height=PH;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,PW,PH);g.fillStyle="#111";g.textBaseline="middle";return[c,g]}
+function stamp(g,i,n){g.save();g.globalAlpha=.06;g.translate(PW/2,PH/2);g.rotate(-Math.PI/6);g.fillStyle="#000";g.textAlign="center";g.font="bold 96px Arial, sans-serif";g.fillText("ID "+UID,0,-40);g.font="bold 46px Arial, sans-serif";g.fillText(CYC+" - "+fmtFull(Math.round(now())),0,50);g.restore();g.fillStyle="#555";g.font="16px Arial, sans-serif";g.textAlign="left";g.fillText("ID "+UID+" \u00b7 Ciclo "+CYC,60,PH-40);g.textAlign="right";g.fillText("P\u00e1gina "+i+" de "+n,PW-60,PH-40);g.textAlign="left"}
+function logRows(){const rows=[];for(let l=1;l<=1000;l++){const x=LOG[l]||{},r=REV[l],w=WON.has(l);if(!w&&!x.s)continue;rows.push([String(l),DIF[info(l)][0],x.s?fmtFull(x.s):"-",x.f?fmtFull(x.f):"-",r&&r[0]?fmt(r[0]):"-",x.s&&x.f?durTxt(Math.round((x.f-x.s)/6e4)):"-",w?(x.f?"resuelto":"resuelto (sin fecha)"):"en curso"])}return rows}
+function drawSummary(g){const[y,m,k]=CYC.split("-"),st=Date.UTC(+y,+m-1,k==="A"?1:16)-CY.zone*36e5;
+ g.font="bold 46px Arial, sans-serif";g.fillStyle="#1d5fd1";g.fillText("Registro de niveles - Sudoku",60,90);
+ g.fillStyle="#111";g.font="22px Arial, sans-serif";
+ [["ID de jugador",UID],["Ciclo",CYC+"  ("+fmtFull(st)+"  a  "+fmtFull(CEND-6e4)+")"],["Generado",fmtFull(Math.round(now()))+"  ("+CY.zn+")"],["Niveles resueltos",WON.size]].forEach(([a,b],i)=>{g.font="bold 22px Arial, sans-serif";g.fillText(a+":",60,160+i*38);g.font="22px Arial, sans-serif";g.fillText(String(b),290,160+i*38)});
+ g.font="bold 26px Arial, sans-serif";g.fillText("Resumen por dificultad",60,350);
+ const X=[60,360,500,640,930];g.fillStyle="#e9eef8";g.fillRect(50,375,PW-100,38);g.fillStyle="#111";g.font="bold 19px Arial, sans-serif";["Dificultad","Resueltos","Promedio","Inicio","Fin"].forEach((t,i)=>g.fillText(t,X[i],395));
+ const avgs=[];
+ DIF.forEach((d,i)=>{const b=bandInfo(i);let c=0;for(let l=base(i)+1;l<=base(i)+d[1];l++)if(WON.has(l))c++;const n=(ST.dn||[])[i]||0,t=(ST.dt||[])[i]||0,a=n?Math.round(t/n):0;avgs.push(a);const y2=432+i*38;if(i%2){g.fillStyle="#f6f7fa";g.fillRect(50,y2-19,PW-100,38)}g.fillStyle="#111";g.font="19px Arial, sans-serif";
+  [d[0],c+" de "+d[1],a?fmt(a):"-",b.s?fmtFull(b.s):"-",b.all?fmtFull(b.f):(b.f?"en curso":"-")].forEach((t2,j)=>g.fillText(t2,X[j],y2))});
+ g.font="bold 26px Arial, sans-serif";g.fillText("Tiempo promedio por dificultad",60,880);
+ const mx=Math.max(1,...avgs);DIF.forEach((d,i)=>{const y2=935+i*50,w=Math.round(avgs[i]/mx*700);g.fillStyle="#111";g.font="19px Arial, sans-serif";g.fillText(d[0],60,y2);g.fillStyle=NBC[i];g.fillRect(300,y2-16,Math.max(w,2),32);g.fillStyle="#111";g.fillText(avgs[i]?fmt(avgs[i]):"-",300+Math.max(w,2)+12,y2)});
+ g.fillStyle="#666";g.font="16px Arial, sans-serif";g.fillText("Este documento es una imagen generada por el juego. Las fechas usan la hora del servidor.",60,PH-85)}
+function drawRows(g,rows){const X=[60,140,290,540,790,890,1010];g.font="bold 26px Arial, sans-serif";g.fillStyle="#1d5fd1";g.fillText("Detalle por nivel",60,80);
+ g.fillStyle="#e9eef8";g.fillRect(50,115,PW-100,34);g.fillStyle="#111";g.font="bold 17px Arial, sans-serif";["Nivel","Dificultad","Inicio","Fin","Tiempo","Duraci\u00f3n","Estado"].forEach((t,i)=>g.fillText(t,X[i],132));
+ g.font="17px Arial, sans-serif";rows.forEach((r,j)=>{const y=168+j*28;if(j%2){g.fillStyle="#f6f7fa";g.fillRect(50,y-14,PW-100,28)}g.fillStyle="#111";r.forEach((t,i)=>g.fillText(t,X[i],y))})}
+function makePdf(jp){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const put=x=>{const b=typeof x==="string"?enc.encode(x):x;parts.push(b);len+=b.length},n=jp.length;
+ put("%PDF-1.4\n");offs[1]=len;put("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+ offs[2]=len;put("2 0 obj\n<< /Type /Pages /Count "+n+" /Kids ["+jp.map((_,i)=>(3+3*i)+" 0 R").join(" ")+"] >>\nendobj\n");
+ jp.forEach((j,i)=>{const p=3+3*i,c=p+1,im=p+2,cs="q 595 0 0 842 0 0 cm /Im0 Do Q";
+  offs[p]=len;put(p+" 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 "+im+" 0 R >> >> /Contents "+c+" 0 R >>\nendobj\n");
+  offs[c]=len;put(c+" 0 obj\n<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream\nendobj\n");
+  offs[im]=len;put(im+" 0 obj\n<< /Type /XObject /Subtype /Image /Width 992 /Height 1403 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+j.length+" >>\nstream\n");put(j);put("\nendstream\nendobj\n")});
+ const inf=3+3*n;offs[inf]=len;put(inf+" 0 obj\n<< /Title (Registro de niveles - Sudoku) /Producer (Sudoku) >>\nendobj\n");
+ const xr=len;put("xref\n0 "+(inf+1)+"\n0000000000 65535 f \n");for(let i=1;i<=inf;i++)put(String(offs[i]).padStart(10,"0")+" 00000 n \n");
+ put("trailer\n<< /Size "+(inf+1)+" /Root 1 0 R /Info "+inf+" 0 R >>\nstartxref\n"+xr+"\n%%EOF");return new Blob(parts,{type:"application/pdf"})}
+function downloadLog(){const rows=logRows(),per=52,np=Math.ceil(rows.length/per),n=1+np,pages=[];
+ for(let i=0;i<n;i++){const[c,g]=newPage();i?drawRows(g,rows.slice((i-1)*per,i*per)):drawSummary(g);stamp(g,i+1,n);pages.push(c)}
+ const jp=pages.map(c=>{const sc=document.createElement("canvas");sc.width=992;sc.height=1403;sc.getContext("2d").drawImage(c,0,0,992,1403);const d=atob(sc.toDataURL("image/jpeg",.75).split(",")[1]),u=new Uint8Array(d.length);for(let k=0;k<d.length;k++)u[k]=d.charCodeAt(k);return u});
+ const a=document.createElement("a");a.href=URL.createObjectURL(makePdf(jp));a.download="registro-sudoku-"+UID+"-"+CYC+".pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 function showFinal(){$("fm").value=finalMsg();show("fw")}
 $("fc").onclick=async()=>{try{await navigator.clipboard.writeText(finalMsg())}catch(e){$("fm").select();document.execCommand("copy")}$("fc").textContent="¡Copiado!";setTimeout(()=>{$("fc").textContent="Copiar mensaje"},2000)};
 $("fe").onclick=()=>{location.href="mailto:kairo.soren.star@gmail.com?subject="+encodeURIComponent("Prueba: completé los mil niveles de sudoku (ciclo "+CYC+")")+"&body="+encodeURIComponent(finalMsg())};
-$("fx").onclick=()=>show("fw",false);
+$("fx").onclick=()=>show("fw",false);$("fd").onclick=downloadLog;
 function showSt(){const w=ST.w||0;let h=`<b>Tus estadísticas</b><div style="margin:10px 0;line-height:1.8">🏆 Niveles ganados: <b>${w}</b><br><span id="tmm">⏱ Tiempo medio por nivel: <b>${w?fmt(Math.round((ST.t||0)/w)):"—"}</b></span><br>❌ Errores totales: <b>${ST.e||0}</b><br>💡 Pistas usadas: <b>${ST.h||0}</b><br>📍 Nivel actual: <b>${level}</b></div><b style="font-size:13px">Mejor tiempo por dificultad</b>`;
-DIF.forEach((d,i)=>{h+=`<div class="sr"><span style="flex:1">${d[0]}</span><span>${best[i]?fmt(best[i]):"—"}</span><span style="width:48px;text-align:right;color:var(--mut)">${(ST.d||[])[i]||0} ✓</span></div>`});
-h+=`<div style="margin-top:14px;font-size:12px;color:var(--mut);text-align:center">Tu ID: ${UID}</div>`;if(WON.size>=1000)h+='<div class="r"><button id="fbtn">🏆 Ver mensaje de ganador</button></div>';h+='<div id="psx"></div>';$("psb").innerHTML=h;if($("fbtn"))$("fbtn").onclick=()=>{show("ps",false);showFinal()};$("tmm").onclick=e=>{if(e.detail===3){const x=$("psx");x.innerHTML=x.innerHTML?"":`<div style="margin-top:12px;font-size:12px;line-height:1.7">ID: <b>${UID}</b><br>${MKL.map(([l,s])=>l+" "+s).join(" · ")}</div>`}};show("ps")}
+DIF.forEach((d,i)=>{h+=`<div class="sr"><span style="flex:1">${d[0]}<small style="display:block;color:var(--mut)">${bandLine(i)}</small></span><span>${best[i]?fmt(best[i]):"—"}</span><span style="width:48px;text-align:right;color:var(--mut)">${(ST.d||[])[i]||0} ✓</span></div>`});
+h+=`<div style="margin-top:14px;font-size:12px;color:var(--mut);text-align:center">Tu ID: ${UID}</div>`;h+='<div class="r"><button id="dlg">⬇ Descargar registro (PDF)</button></div>';if(WON.size>=1000)h+='<div class="r"><button id="fbtn">🏆 Ver mensaje de ganador</button></div>';h+='<div id="psx"></div>';$("psb").innerHTML=h;$("dlg").onclick=downloadLog;if($("fbtn"))$("fbtn").onclick=()=>{show("ps",false);showFinal()};$("tmm").onclick=e=>{if(e.detail===3){const x=$("psx");x.innerHTML=x.innerHTML?"":`<div style="margin-top:12px;font-size:12px;line-height:1.7">ID: <b>${UID}</b><br>${MKL.map(([l,s])=>l+" "+s).join(" · ")}</div>`}};show("ps")}
 $("sb").onclick=showSt;$("pcl").onclick=()=>show("ps",false);
 $("br").onclick=()=>{if(done||sel<0||giv[sel]||ok(sel))return;if(!cur[sel]&&!nts[sel].size)return;hist.push([sel,cur[sel],[...nts[sel]]]);cur[sel]=0;nts[sel].clear();render()};
 $("nm").onclick=()=>{nfOn=!nfOn;nf=0;render()};
@@ -287,6 +326,21 @@ $("ht").onclick=()=>{if(done)return;if(hints<=0){say("Ya no tienes más pistas e
 try{if(!localStorage.getItem("sdkt"))show("tu")}catch(e){}
 ["sp","ps","gl","cp"].forEach(id=>$(id).onclick=e=>{if(e.target.id===id)show(id,false)});
 $("cok").onclick=()=>show("cn",false);
+const blockedUI=()=>window.adLocked||["sp","ps","gl","cp","fw","cn","tu","ld"].some(id=>$(id).style.display==="flex");
+document.addEventListener("keydown",e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&!blockedUI()&&!paused){e.preventDefault();$("un").click()}return}
+ const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
+ if(paused){pauseOff();return}
+ if(blockedUI())return;
+ const k=e.key;let h=true;
+ if(/^[1-9]$/.test(k))press(+k);
+ else if(k==="Backspace"||k==="Delete"||k==="0")$("br").click();
+ else if(k.startsWith("Arrow")){if(sel<0)sel=0;else{const r=sel/9|0,c=sel%9;sel=k==="ArrowUp"?(r>0?sel-9:sel):k==="ArrowDown"?(r<8?sel+9:sel):k==="ArrowLeft"?(c>0?sel-1:sel):(c<8?sel+1:sel)}render()}
+ else if(k==="n"||k==="N")$("nt").click();
+ else if(k==="h"||k==="H")$("ht").click();
+ else if(k==="Enter"&&t===document.body&&$("nx").style.display==="block")$("nx").click();
+ else h=false;
+ if(h)e.preventDefault()});
 addEventListener("pagehide",saveGame);document.addEventListener("visibilitychange",()=>{if(document.hidden)saveGame()});
 if(!window.__LOCKED)init();
 </script>
