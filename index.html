@@ -17,9 +17,9 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181b;--fg:#eee;--card:#23252a;--line:#555;--thick:#ddd;--sel:#2c4a78;--given:#eee;--mine:#7db0ff;--bad:#ff6b6b;--mut:#aaa;--btn:#2b2e34;--on:#6b5a1f}}
 :root[data-theme="dark"]{--bg:#17181b;--fg:#eee;--card:#23252a;--line:#555;--thick:#ddd;--sel:#2c4a78;--given:#eee;--mine:#7db0ff;--bad:#ff6b6b;--mut:#aaa;--btn:#2b2e34;--on:#6b5a1f}
 html,body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif}
-.w{max-width:440px;margin:0 auto;padding:12px}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut)}
-h1{font-size:18px;margin:4px 0;color:#2f7de1}
+.w{max-width:440px;margin:0 auto;padding:6px 12px 12px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;font-size:13px;color:var(--mut)}
+h1{font-size:18px;margin:0;color:#2f7de1}
 #pz{position:fixed;inset:0;background:rgba(0,0,0,.6);color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;font-size:24px;font-weight:700;z-index:20;text-align:center;cursor:pointer;padding:20px}#pz small{font-size:14px;font-weight:400;margin-top:8px}
 #b{display:grid;grid-template-columns:repeat(9,1fr);border:3px solid var(--thick);background:var(--card);aspect-ratio:1;margin:8px 0}
 .c{display:flex;align-items:center;justify-content:center;font-size:clamp(18px,6vw,28px);border:1px solid var(--line);cursor:pointer;user-select:none;position:relative}
@@ -35,11 +35,10 @@ h1{font-size:18px;margin:4px 0;color:#2f7de1}
 .bd{position:absolute;top:4px;right:6px;min-width:18px;height:18px;border-radius:9px;background:var(--mine);color:#fff;font-size:11px;font-style:normal;line-height:18px;font-weight:700}.n.z{opacity:.45}.n.z .bd{background:#2e9e5b}
 .r{display:flex;gap:8px;margin-top:10px}.r button{flex:1;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--btn);color:var(--fg);font-size:14px}
 .r button.on{background:var(--on);font-weight:700}
-#msg{text-align:center;min-height:22px;margin-top:8px;font-weight:600}
-#st{text-align:center;font-size:13px;color:var(--mut)}
-#pb{height:6px;border-radius:3px;background:var(--line);margin:4px 0;overflow:hidden}#pb i{display:block;height:100%;width:0;transition:width .4s}.cf{position:fixed;top:-14px;width:8px;height:12px;z-index:40;animation:fall 2s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+#msg{text-align:center;margin:6px 0 2px;font-weight:600}#msg:empty,#cyl:empty{display:none}
+.cf{position:fixed;top:-14px;width:8px;height:12px;z-index:40;animation:fall 2s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
 #ld{position:fixed;inset:0;background:rgba(0,0,0,.45);color:#fff;display:none;align-items:center;justify-content:center;font-size:20px;font-weight:700;z-index:25}
-#bw{position:relative}
+#bw{position:relative;max-width:min(100%,calc(100vh - 330px));max-width:min(100%,calc(100dvh - 330px));min-width:250px;margin:0 auto}
 #nx{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;white-space:nowrap;padding:14px 26px;border:0;border-radius:14px;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 #sp,#tu,#gl,#ps,#cp,#fw,#cn{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
 #sp .cd,#tu .cd,#gl .cd,#ps .cd,#cp .cd,#fw .cd,#cn .cd{background:var(--card);color:var(--fg);border-radius:14px;padding:14px;width:100%;max-width:400px;max-height:90%;overflow:auto}
@@ -92,9 +91,8 @@ const ADS={
 <div class="adw stk" data-mq="a"><div class="ad" data-slot="top" data-size="320x50" data-mq="a" style="width:320px;height:50px"></div></div>
 <div class="w">
 <div id="pz"><span>⏸ Juego en pausa</span><small>Toca cualquier parte de la pantalla para continuar</small></div>
-<h1 id="ti">Sudoku</h1>
-<div class="top"><span id="lv"></span><span id="tm">0:00</span><span id="er"></span></div>
-<div id="st"></div><div id="pb"><i id="pbi"></i></div><div id="cyl" style="text-align:center;font-size:12px;color:var(--mut)"></div>
+<div class="top"><h1 id="ti">Sudoku</h1><span id="lv"></span><span id="tm">0:00</span><span id="er"></span></div>
+<div id="cyl" style="text-align:center;font-size:12px;color:var(--mut)"></div>
 <div id="msg"></div>
 <div id="bw"><button id="nx">Siguiente nivel ▶</button><div id="b"></div></div>
 <div id="p"></div>
@@ -193,8 +191,6 @@ d.onclick=()=>{sel=i;if(nfOn&&nf&&!giv[i]&&!ok(i)&&!done)press(nf,1);else render
 const di=info(level),me=maxErr();$("ti").textContent="Sudoku"+(MK[level]?" "+MK[level]:"");$("cyl").textContent=cycleLine();
 $("lv").textContent=`Nivel ${level} · ${DIF[di][0]}`;
 $("er").textContent=`Errores: ${err}`+(me<99?`/${me}`:"");
-$("st").textContent=best[di]?`Mejor tiempo en ${DIF[di][0]}: ${fmt(best[di])}`:"";
-$("pbi").style.width=((level-base(di))/DIF[di][1]*100)+"%";$("pbi").style.background=NBC[di];
 const p=$("p");p.innerHTML="";
 for(let n=1;n<=9;n++){const r=remaining(n),x=document.createElement("button");x.className="n"+(r===0?" z":"")+((sel>=0&&cur[sel]===n)||(nfOn&&nf===n)?" act":"");x.title="Faltan "+r;x.innerHTML=`${n}<i class="bd">${r===0?"✓":r}</i>`;x.onclick=()=>press(n);p.appendChild(x)}
 const win=cur.every((v,i)=>v===sol[i]);done=win||lost;
@@ -204,7 +200,7 @@ if(win){const s=won?tFin:Math.floor((Date.now()-t0)/1000);tFin=s;m="¡Nivel comp
 if(level<1000&&lockedLvl(level+1))m+=" · Los niveles "+CY.lock+" a 1000 se liberan el "+fmtDate(CUNL);if(di<9&&base(di+1)===level)m+=" · ¡Subes a "+DIF[di+1][0]+"! 🏅";if(!won){won=true;put("sdk",nextAllowed());snd("win");confetti();$("bw").scrollIntoView({block:"center",behavior:"smooth"});{ST.w=(ST.w||0)+1;ST.e=(ST.e||0)+err;ST.t=(ST.t||0)+s;ST.h=(ST.h||0)+maxH(di)-hints;ST.d=ST.d||Array(10).fill(0);ST.d[di]++;ST.dt=ST.dt||Array(10).fill(0);ST.dn=ST.dn||Array(10).fill(0);ST.dt[di]+=s;ST.dn[di]++;put("sdkst",JSON.stringify(ST))}if(!REV[level]){REV[level]=[s,giv.map(x=>x?1:0).join(""),sol.join("")];put("sdkr",JSON.stringify(REV))}if(!WON.has(level)){LOG[level]=Object.assign(LOG[level]||{s:Math.round(now()-s*1e3)},{f:Math.round(now())});put("sdkl",JSON.stringify(LOG));WON.add(level);put("sdkw",JSON.stringify([...WON]));if(WON.size===1000)setTimeout(showFinal,1500)}vib([80,60,80]);if(!usedHint&&(!best[di]||s<best[di])){best[di]=s;m+=" · ¡Nuevo récord!";put("sdkb",JSON.stringify(best));}}
 $("tm").textContent=fmt(s)}
 else if(lost)m="Llegaste al límite de errores. Pulsa «Nuevo sudoku».";
-$("msg").textContent=revMode?"Nivel ya resuelto ✔"+(tFin?" · tu tiempo "+fmt(tFin):"")+levelDates(level):m;
+$("msg").textContent=revMode?"Nivel ya resuelto ✔"+(tFin?" · tu tiempo "+fmt(tFin):"")+levelDates(level)+(level<1000&&lockedLvl(level+1)?" · Los niveles "+CY.lock+" a 1000 se liberan el "+fmtDate(CUNL):""):m;
 $("nm").className=nfOn?"on":"";{const nb=$("nx");nb.style.display=win&&level<1000&&!lockedLvl(level+1)?"block":"none";nb.style.background=NBC[di];nb.style.color=di<5?"#2a1400":"#fff"}
 $("nt").textContent="✏️ Notas: "+(noteMode?"sí":"no");$("nt").className=noteMode?"on":"";
 $("ht").textContent=`💡 Pista (${hints})`;
@@ -264,11 +260,11 @@ function levelDates(v){const x=LOG[v];return x&&x.s&&x.f?" · inició "+fmtFull(
 function bandInfo(i){let s=0,f=0,n=0;for(let l=base(i)+1;l<=base(i)+DIF[i][1];l++){const x=LOG[l];if(!x)continue;if(x.s&&(!s||x.s<s))s=x.s;if(x.f){n++;if(x.f>f)f=x.f}}return{s,f,n,all:n===DIF[i][1]}}
 function bandDates(i){const b=bandInfo(i);return b.s?" (inició "+fmtFull(b.s)+(b.f?(b.all?" · terminó ":" · último nivel resuelto ")+fmtFull(b.f):"")+")":""}
 function bandLine(i){const b=bandInfo(i);return b.s?fmtFull(b.s)+(b.all?" → "+fmtFull(b.f):" → en curso"):"sin iniciar"}
-function cycleLine(){return !trusted?"Sin conexión para verificar la hora: niveles "+CY.lock+"+ bloqueados":unl?"El ciclo termina el "+fmtDate(CEND-6e4)+" ("+CY.zn+")":"Niveles "+CY.lock+"+ se liberan el "+fmtDate(CUNL)+" ("+CY.zn+")"}
+function cycleLine(){return trusted&&unl&&CEND-now()<=864e5?"El ciclo termina el "+fmtDate(CEND-6e4)+" ("+CY.zn+")":""}
 async function syncTime(){try{const r=await fetch(location.href,{method:"HEAD",cache:"no-store"}),h=Date.parse(r.headers.get("date"));if(h){T0=h;P0=performance.now();trusted=true;return}}catch(e){}if(!T0){T0=Date.now();P0=performance.now();trusted=false}}
 function applyCycle(){const c=cyOf(now());CYC=c.id;CEND=c.end;CUNL=c.unl;unl=trusted&&now()>=c.unl}
 function buildMarks(){const r=rng((UID%2147483629+7+hs(CYC))%2147483629),N=25,g=40,R=1000-(N-1)*(g-1);MKL=shuf([...Array(R).keys()],r).slice(0,N).sort((a,b)=>a-b).map((x,i)=>[x+1+i*(g-1),SHAPES[Math.floor(r()*SHAPES.length)]]);MK={};MKL.forEach(([l,s])=>MK[l]=s)}
-function cycleWatch(){const c=cyOf(now());if(c.id!==CYC){location.reload();return}const u=trusted&&now()>=c.unl;if(u!==unl){unl=u;render()}}
+function cycleWatch(){const c=cyOf(now());if(c.id!==CYC){location.reload();return}const u=trusted&&now()>=c.unl;if(u!==unl){unl=u;render()}$("cyl").textContent=cycleLine()}
 async function init(){await syncTime();applyCycle();let sc=null,nw=false;try{sc=localStorage.getItem("sdkcy")}catch(e){}
 if(sc&&sc!==CYC){["sdk","sdkw","sdkst","sdkg","sdkr","sdkl"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});level=1;WON=new Set();REV={};LOG={};ST={};nw=true}
 put("sdkcy",CYC);if(level>frontier())level=frontier();if(lockedLvl(level))level=CY.lock-1;buildMarks();
@@ -307,7 +303,7 @@ function makePdf(jp){const enc=new TextEncoder(),parts=[],offs=[];let len=0;cons
  const inf=3+3*n;offs[inf]=len;put(inf+" 0 obj\n<< /Title (Registro de niveles - Sudoku) /Producer (Sudoku) >>\nendobj\n");
  const xr=len;put("xref\n0 "+(inf+1)+"\n0000000000 65535 f \n");for(let i=1;i<=inf;i++)put(String(offs[i]).padStart(10,"0")+" 00000 n \n");
  put("trailer\n<< /Size "+(inf+1)+" /Root 1 0 R /Info "+inf+" 0 R >>\nstartxref\n"+xr+"\n%%EOF");return new Blob(parts,{type:"application/pdf"})}
-function downloadLog(){const rows=logRows(),per=52,np=Math.ceil(rows.length/per),n=1+np,pages=[];
+function downloadLog(){if(WON.size<1000)return;const rows=logRows(),per=52,np=Math.ceil(rows.length/per),n=1+np,pages=[];
  for(let i=0;i<n;i++){const[c,g]=newPage();i?drawRows(g,rows.slice((i-1)*per,i*per)):drawSummary(g);stamp(g,i+1,n);pages.push(c)}
  const jp=pages.map(c=>{const sc=document.createElement("canvas");sc.width=992;sc.height=1403;sc.getContext("2d").drawImage(c,0,0,992,1403);const d=atob(sc.toDataURL("image/jpeg",.75).split(",")[1]),u=new Uint8Array(d.length);for(let k=0;k<d.length;k++)u[k]=d.charCodeAt(k);return u});
  const a=document.createElement("a");a.href=URL.createObjectURL(makePdf(jp));a.download="registro-sudoku-"+UID+"-"+CYC+".pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
@@ -317,7 +313,7 @@ $("fe").onclick=()=>{location.href="mailto:kairo.soren.star@gmail.com?subject="+
 $("fx").onclick=()=>show("fw",false);$("fd").onclick=downloadLog;
 function showSt(){const w=ST.w||0;let h=`<b>Tus estadísticas</b><div style="margin:10px 0;line-height:1.8">🏆 Niveles ganados: <b>${w}</b><br><span id="tmm">⏱ Tiempo medio por nivel: <b>${w?fmt(Math.round((ST.t||0)/w)):"—"}</b></span><br>❌ Errores totales: <b>${ST.e||0}</b><br>💡 Pistas usadas: <b>${ST.h||0}</b><br>📍 Nivel actual: <b>${level}</b></div><b style="font-size:13px">Mejor tiempo por dificultad</b>`;
 DIF.forEach((d,i)=>{h+=`<div class="sr"><span style="flex:1">${d[0]}<small style="display:block;color:var(--mut)">${bandLine(i)}</small></span><span>${best[i]?fmt(best[i]):"—"}</span><span style="width:48px;text-align:right;color:var(--mut)">${(ST.d||[])[i]||0} ✓</span></div>`});
-h+=`<div style="margin-top:14px;font-size:12px;color:var(--mut);text-align:center">Tu ID: ${UID}</div>`;h+='<div class="r"><button id="dlg">⬇ Descargar registro (PDF)</button></div>';if(WON.size>=1000)h+='<div class="r"><button id="fbtn">🏆 Ver mensaje de ganador</button></div>';h+='<div id="psx"></div>';$("psb").innerHTML=h;$("dlg").onclick=downloadLog;if($("fbtn"))$("fbtn").onclick=()=>{show("ps",false);showFinal()};$("tmm").onclick=e=>{if(e.detail===3){const x=$("psx");x.innerHTML=x.innerHTML?"":`<div style="margin-top:12px;font-size:12px;line-height:1.7">ID: <b>${UID}</b><br>${MKL.map(([l,s])=>l+" "+s).join(" · ")}</div>`}};show("ps")}
+h+=`<div style="margin-top:14px;font-size:12px;color:var(--mut);text-align:center">Tu ID: ${UID}</div>`;if(WON.size>=1000)h+='<div class="r"><button id="dlg">⬇ Descargar registro (PDF)</button></div><div class="r"><button id="fbtn">🏆 Ver mensaje de ganador</button></div>';h+='<div id="psx"></div>';$("psb").innerHTML=h;if($("dlg"))$("dlg").onclick=downloadLog;if($("fbtn"))$("fbtn").onclick=()=>{show("ps",false);showFinal()};$("tmm").onclick=e=>{if(e.detail===3){const x=$("psx");x.innerHTML=x.innerHTML?"":`<div style="margin-top:12px;font-size:12px;line-height:1.7">ID: <b>${UID}</b><br>${MKL.map(([l,s])=>l+" "+s).join(" · ")}</div>`}};show("ps")}
 $("sb").onclick=showSt;$("pcl").onclick=()=>show("ps",false);
 $("br").onclick=()=>{if(done||sel<0||giv[sel]||ok(sel))return;if(!cur[sel]&&!nts[sel].size)return;hist.push([sel,cur[sel],[...nts[sel]]]);cur[sel]=0;nts[sel].clear();render()};
 $("nm").onclick=()=>{nfOn=!nfOn;nf=0;render()};
